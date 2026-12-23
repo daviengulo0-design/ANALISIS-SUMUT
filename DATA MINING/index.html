@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analisis Fasilitas Hotel Sumatera Utara | Laporan Data Mining</title>
+  <meta name="description" content="Laporan data mining fasilitas hotel kabupaten/kota di Sumatera Utara 2020-2025: quality checking, visualisasi, statistik deskriptif, dan clustering K-Means.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#top" aria-label="Kembali ke awal laporan">
+      <img class="brand-logo" src="assets/img/logo-toba.jpg" alt="" width="36" height="36">
+      <span class="brand-text">Hotel Sumut</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Navigasi bagian laporan">
+      <ul class="nav-links">
+        <li><a href="#ringkasan">Ringkasan</a></li>
+        <li><a href="#sumber">Sumber</a></li>
+        <li><a href="#metodologi">Metodologi</a></li>
+        <li><a href="#kualitas">Kualitas</a></li>
+        <li><a href="#visualisasi">Visualisasi</a></li>
+        <li><a href="#statistik">Statistik</a></li>
+        <li><a href="#clustering">Clustering</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-end">
+      <a class="pill-btn pill-btn--dark nav-cta" href="#kesimpulan">Kesimpulan <span aria-hidden="true">→</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="konten">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <p class="hero-badge">
+          <span class="badge-dots" aria-hidden="true"><img src="assets/img/logo-toba.jpg" alt=""><img src="assets/img/analisis-diagram.jpg" alt=""><img src="assets/img/data-digital.jpg" alt=""></span>
+          Laporan Data Mining · BPS Sumatera Utara 2026
+        </p>
+        <h1 id="hero-title"><span class="dim">Peta Kamar Hotel di</span><br>33 Kabupaten/Kota<br>Sumatera Utara.</h1>
+        <p class="lead">Analisis fasilitas perhotelan dari data BPS tahun 2020 sampai 2025: pemeriksaan kualitas data, visualisasi, statistik deskriptif, lalu pengelompokan daerah dengan K-Means.</p>
+        <div class="hero-actions">
+          <a class="pill-btn pill-btn--dark" href="#clustering">Lihat Hasil Clustering <span aria-hidden="true">→</span></a>
+          <a class="pill-btn pill-btn--ghost" href="#metodologi">Telusuri Metodologi</a>
+        </div>
+
+        <div class="source-row" aria-label="Sumber dan alat analisis">
+          <span>BPS</span>
+          <span>Sumatera Utara Dalam Angka 2026</span>
+          <span>Google Colab</span>
+          <span>Pandas</span>
+          <span>K-Means</span>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="showcase reveal" id="showcase" aria-roledescription="carousel" aria-label="Tangkapan layar hasil analisis">
+          <div class="showcase-bar">
+            <span class="showcase-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="showcase-title">Google Colab · Davien_DataMining_Hotel_Sumut.ipynb</span>
+            <span class="showcase-badge">Laporan</span>
+          </div>
+
+          <div class="showcase-stage">
+            <div class="slide is-active" data-caption="Grafik garis jumlah kamar bintang dan nonbintang per tahun 2020-2024.">
+              <button class="slide-open" type="button" data-lightbox="assets/img/07-tren-kamar.png" data-caption="Grafik garis jumlah kamar bintang dan nonbintang per tahun 2020-2024." aria-label="Perbesar grafik tren jumlah kamar per tahun">
+                <img src="assets/img/07-tren-kamar.png" alt="Grafik garis tren jumlah kamar per tahun 2020 sampai 2024. Kamar nonbintang bergerak di atas kamar bintang: turun dari 2020 ke 2022 lalu naik tajam pada 2024." width="1918" height="1078" fetchpriority="high" decoding="async">
+              </button>
+            </div>
+            <div class="slide" data-caption="Bar chart horizontal sepuluh kabupaten/kota dengan total kamar terbanyak tahun 2024.">
+              <button class="slide-open" type="button" data-lightbox="assets/img/08-top10-kamar.png" data-caption="Bar chart horizontal sepuluh kabupaten/kota dengan total kamar terbanyak tahun 2024." aria-label="Perbesar grafik sepuluh daerah dengan kamar terbanyak">
+                <img src="assets/img/08-top10-kamar.png" alt="Bar chart horizontal sepuluh daerah dengan kamar terbanyak 2024: Medan paling panjang mendekati 12.000, diikuti Deli Serdang, Karo, Samosir, Simalungun, Pematangsiantar, Langkat, Toba, Asahan, dan Labuhanbatu." width="1917" height="1077" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <div class="slide" data-caption="Pie chart proporsi kamar hotel bintang 34,2% dan nonbintang 65,8% pada 2024.">
+              <button class="slide-open" type="button" data-lightbox="assets/img/09-proporsi-kamar.png" data-caption="Pie chart proporsi kamar hotel bintang 34,2% dan nonbintang 65,8% pada 2024." aria-label="Perbesar pie chart proporsi kamar hotel">
+                <img src="assets/img/09-proporsi-kamar.png" alt="Pie chart proporsi kamar hotel 2024: kamar bintang 34,2 persen berwarna biru dan kamar nonbintang 65,8 persen berwarna oranye." width="1918" height="1078" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <div class="slide" data-caption="Histogram dan boxplot total kamar 2024 untuk melihat sebaran dan outlier.">
+              <button class="slide-open" type="button" data-lightbox="assets/img/10-distribusi-outlier.png" data-caption="Histogram dan boxplot total kamar 2024 untuk melihat sebaran dan outlier." aria-label="Perbesar histogram dan boxplot total kamar">
+                <img src="assets/img/10-distribusi-outlier.png" alt="Histogram total kamar 2024 dengan sebagian besar daerah di bawah 2.000 kamar dan ekor panjang ke kanan, disandingkan dengan boxplot yang menunjukkan beberapa outlier di atas 2.000 kamar." width="1918" height="1078" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <div class="slide" data-caption="Heatmap korelasi antarvariabel numerik tahun 2024.">
+              <button class="slide-open" type="button" data-lightbox="assets/img/11-heatmap-korelasi.png" data-caption="Heatmap korelasi antarvariabel numerik tahun 2024." aria-label="Perbesar heatmap korelasi antarvariabel">
+                <img src="assets/img/11-heatmap-korelasi.png" alt="Heatmap korelasi variabel numerik 2024. Korelasi dalam kelompok bintang dan nonbintang sangat tinggi, antara 0,94 sampai 0,99; total_kamar berkorelasi 0,96 dengan total_akomodasi dan 1,00 dengan total_tempat_tidur." width="1918" height="1077" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <div class="slide" data-caption="Scatter plot kamar_nonbintang vs kamar_bintang berskala symlog, diwarnai menurut kategori cluster.">
+              <button class="slide-open" type="button" data-lightbox="assets/img/15-scatter-cluster.png" data-caption="Scatter plot kamar_nonbintang vs kamar_bintang berskala symlog, diwarnai menurut kategori cluster, lalu hasil disimpan ke CSV." aria-label="Perbesar gambar: scatter plot hasil clustering">
+                <img src="assets/img/15-scatter-cluster.png" alt="Tangkapan layar Colab: scatter plot kamar nonbintang di sumbu x dan kamar bintang di sumbu y dengan skala symlog, titik biru Rendah, oranye Sedang, hijau Tinggi, lalu kode penyimpanan hasil_cluster_hotel_2024.csv." width="1918" height="1078" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <div class="slide" data-caption="Rata-rata fitur per kategori dan daftar anggota Rendah, Sedang, Tinggi.">
+              <button class="slide-open" type="button" data-lightbox="assets/img/14-hasil-cluster.png" data-caption="Rata-rata fitur per kategori dan daftar anggota Rendah, Sedang, Tinggi." aria-label="Perbesar gambar: tabel rata-rata fitur dan daftar daerah per kategori">
+                <img src="assets/img/14-hasil-cluster.png" alt="Tangkapan layar Colab: tabel rata-rata akomodasi bintang, kamar bintang, akomodasi nonbintang, kamar nonbintang, dan total kamar untuk kategori Rendah, Sedang, Tinggi, diikuti daftar daerah anggota masing-masing kategori." width="1852" height="497" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <div class="slide" data-caption="Output describe() untuk 33 daerah 2024 dan ringkasan angka utama dari notebook.">
+              <button class="slide-open" type="button" data-lightbox="assets/img/12-describe-ringkasan.png" data-caption="Output describe() untuk 33 daerah 2024 dan ringkasan angka utama dari notebook." aria-label="Perbesar gambar: statistik deskriptif dan ringkasan angka utama">
+                <img src="assets/img/12-describe-ringkasan.png" alt="Tangkapan layar Colab menampilkan tabel describe() dengan count 33 untuk sembilan kolom angka, lalu ringkasan angka utama tahun 2024: 33 kabupaten/kota, total akomodasi 1.435, total kamar 39.293, rata-rata 1.191, median 561, kamar terbanyak Medan 11.940." width="1918" height="1078" loading="lazy" decoding="async">
+              </button>
+            </div>
+          </div>
+
+          <p class="showcase-caption" id="showcase-caption">Grafik garis jumlah kamar bintang dan nonbintang per tahun 2020-2024.</p>
+
+          <div class="showcase-controls">
+            <button class="round-btn" type="button" id="slide-prev" aria-label="Slide sebelumnya">←</button>
+            <span class="slide-counter" aria-live="polite"><b id="slide-current">01</b> / <span id="slide-total">08</span></span>
+            <button class="round-btn" type="button" id="slide-next" aria-label="Slide berikutnya">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ringkasan" aria-labelledby="ringkasan-title">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow">Ringkasan</p>
+          <h2 id="ringkasan-title"><span class="dim">Data resmi BPS tentang</span><br>fasilitas hotel Sumatera Utara.</h2>
+          <p class="lead lead--bold">Angka tahun 2024 untuk 33 kabupaten/kota, dengan tren enam tahun 2020 sampai 2025.</p>
+          <p>Laporan ini memakai tabel fasilitas perhotelan dari publikasi BPS <em>Provinsi Sumatera Utara Dalam Angka 2026</em>. Data mencakup 33 kabupaten/kota selama enam tahun, dari 2020 sampai 2025, dengan satuan jumlah akomodasi, kamar, dan tempat tidur yang dipisah menurut hotel bintang dan nonbintang.</p>
+          <p>Empat kolom utama yang dianalisis adalah akomodasi bintang, kamar bintang, akomodasi nonbintang, dan kamar nonbintang. Dari keempatnya dibentuk kolom total agar sebaran fasilitas tiap daerah bisa dibandingkan.</p>
+        </div>
+
+        <dl class="stat-strip reveal">
+          <div>
+            <dt>Kabupaten/kota</dt>
+            <dd>33</dd>
+          </div>
+          <div>
+            <dt>Baris data (33 × 6 tahun)</dt>
+            <dd>198</dd>
+          </div>
+          <div>
+            <dt>Total akomodasi</dt>
+            <dd>1.435</dd>
+          </div>
+          <div class="is-accent">
+            <dt>Total kamar</dt>
+            <dd>39.293</dd>
+          </div>
+          <div>
+            <dt>Kategori cluster</dt>
+            <dd>3</dd>
+          </div>
+        </dl>
+
+        <figure class="photo-banner reveal">
+          <img src="assets/img/toba-sumut.jpg" alt="Pemandangan Danau Toba di Sumatera Utara dengan perbukitan hijau, perahu di danau, dan rumah adat Batak di tepi." width="735" height="490" loading="lazy" decoding="async">
+          <figcaption>
+            <span class="photo-tag">Sumatera Utara</span>
+            <strong>Danau Toba dan perbukitan Sumatera Utara, wilayah dengan sebaran fasilitas hotel terbanyak.</strong>
+            <span>33 kabupaten/kota · data BPS 2020-2025</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="sumber" aria-labelledby="sumber-title">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow">Sumber data</p>
+          <h2 id="sumber-title"><span class="dim">Empat berkas yang</span><br>dipakai dalam analisis.</h2>
+          <p>Seluruh pengolahan dijalankan di Google Colab. Notebook, data mentah, dan hasil clustering dapat dibuka lewat kartu di bawah.</p>
+        </div>
+
+        <div class="file-grid">
+          <article class="file-card reveal">
+            <span class="file-tag">PDF</span>
+            <h3>Provinsi Sumatera Utara Dalam Angka 2026</h3>
+            <p>Publikasi BPS, Tabel 8.1 dan 8.2 sebagai sumber angka.</p>
+            <a class="pill-btn pill-btn--ghost" href="BPS1200-provinsi_sumatera_utara_dalam_angka_2026.pdf" target="_blank" rel="noopener">Buka berkas <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="file-card reveal">
+            <span class="file-tag">CSV</span>
+            <h3>hotel_sumut_2020_2025.csv</h3>
+            <p>Data mentah 33 daerah × 6 tahun, 198 baris dan 8 kolom.</p>
+            <a class="pill-btn pill-btn--ghost" href="hotel_sumut_2020_2025.csv" target="_blank" rel="noopener">Buka berkas <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="file-card reveal">
+            <span class="file-tag">IPYNB</span>
+            <h3>Davien_DataMining_Hotel_Sumut.ipynb</h3>
+            <p>Notebook Colab: pembersihan data, visualisasi, deskriptif, K-Means.</p>
+            <a class="pill-btn pill-btn--ghost" href="Davien_DataMining_Hotel_Sumut.ipynb" target="_blank" rel="noopener">Buka berkas <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="file-card reveal">
+            <span class="file-tag">CSV</span>
+            <h3>hasil_cluster_hotel_2024.csv</h3>
+            <p>Hasil akhir tahun 2024 lengkap dengan kolom cluster dan kategori.</p>
+            <a class="pill-btn pill-btn--ghost" href="hasil_cluster_hotel_2024.csv" target="_blank" rel="noopener">Buka berkas <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="metodologi" aria-labelledby="metodologi-title">
+      <div class="container">
+        <div class="section-split">
+          <div class="section-head section-head--left reveal">
+            <p class="eyebrow">Metodologi</p>
+            <h2 id="metodologi-title"><span class="dim">Enam tahap dari</span><br>data mentah ke cluster.</h2>
+            <p>Urutan pengolahan mengikuti notebook Colab. Pemeriksaan kualitas data dilakukan sebelum angka dihitung, dan setiap temuan kosong atau duplikat dicatat apa adanya.</p>
+          </div>
+
+          <figure class="photo-card reveal">
+            <img src="assets/img/data-digital.jpg" alt="Kolase biru dan hitam putih berisi layar ponsel, gelembung percakapan digital, dan bangunan klasik sebagai ilustrasi pengolahan data digital." width="250" height="250" loading="lazy" decoding="async">
+            <figcaption>
+              <strong>Alur kerja digital</strong>
+              <span>Data mentah CSV diolah di Google Colab, lalu divisualisasikan dan dikelompokkan menjadi cluster.</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <ol class="step-grid">
+          <li class="step-card reveal">
+            <span class="step-num">01</span>
+            <h3>Membaca data</h3>
+            <p>Google Drive di-mount ke Colab, lalu <code>hotel_sumut_2020_2025.csv</code> dibaca dengan pandas. Hasilnya 198 baris dan 8 kolom: nama daerah, tahun, dan enam kolom angka fasilitas.</p>
+          </li>
+          <li class="step-card reveal">
+            <span class="step-num">02</span>
+            <h3>Quality checking</h3>
+            <p>Dicek duplikat baris, spasi berlebih pada nama daerah, rentang tahun, nilai negatif, dan nilai kosong. Hasilnya: tidak ada duplikat, tidak ada nilai negatif, tiap daerah muncul 6 kali, dan nilai kosong hanya ada pada data 2025.</p>
+          </li>
+          <li class="step-card reveal">
+            <span class="step-num">03</span>
+            <h3>Merapikan tipe dan menambah kolom</h3>
+            <p>Kolom angka diubah ke <code>Int64</code> supaya nilai kosong tetap tersimpan. Setelah itu hotel bintang dan nonbintang dijumlahkan menjadi <code>total_akomodasi</code>, <code>total_kamar</code>, dan <code>total_tempat_tidur</code>.</p>
+          </li>
+          <li class="step-card reveal">
+            <span class="step-num">04</span>
+            <h3>Visualisasi data</h3>
+            <p>Dibuat grafik tren kamar 2020-2024, sepuluh daerah dengan kamar terbanyak, proporsi kamar bintang dan nonbintang, histogram dan boxplot total kamar, serta heatmap korelasi antarvariabel.</p>
+          </li>
+          <li class="step-card reveal">
+            <span class="step-num">05</span>
+            <h3>Statistik deskriptif</h3>
+            <p>Dihitung rata-rata, median, simpangan baku, kuartil, minimum, dan maksimum untuk 33 daerah pada 2024. Ringkasan utama: total 39.293 kamar, rata-rata 1.191, median 561, tertinggi Medan 11.940.</p>
+          </li>
+          <li class="step-card reveal">
+            <span class="step-num">06</span>
+            <h3>Clustering K-Means</h3>
+            <p>Empat fitur bintang dan nonbintang ditransformasi dengan <code>log1p</code> lalu distandarkan dengan <code>StandardScaler</code>. Nilai k dari 2 sampai 6 dibandingkan dengan silhouette score. Dipilih k=3 agar mudah dibaca sebagai Rendah, Sedang, dan Tinggi, lalu hasilnya disimpan ke CSV.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="kualitas" aria-labelledby="kualitas-title">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow">Quality checking</p>
+          <h2 id="kualitas-title"><span class="dim">Data bersih, dengan</span><br>catatan kosong di 2025.</h2>
+          <p>Nilai kosong berasal dari tabel BPS yang tidak menampilkan angka untuk daerah tertentu pada 2025. Nilai itu dibiarkan kosong (NA), bukan diisi nol, karena nol berarti benar-benar tidak ada.</p>
+        </div>
+
+        <ul class="finding-grid">
+          <li class="finding-card reveal">
+            <strong>0</strong>
+            <span>baris duplikat, baik duplikat penuh maupun duplikat pasangan kabupaten dan tahun.</span>
+          </li>
+          <li class="finding-card reveal">
+            <strong>0</strong>
+            <span>nilai negatif pada seluruh kolom jumlah akomodasi, kamar, dan tempat tidur.</span>
+          </li>
+          <li class="finding-card reveal">
+            <strong>13</strong>
+            <span>nilai kosong pada tiap kolom bintang tahun 2025. Kolom nonbintang hanya 2 nilai kosong.</span>
+          </li>
+          <li class="finding-card reveal">
+            <strong>198</strong>
+            <span>baris lengkap: 33 daerah dikali 6 tahun, masing-masing daerah muncul tepat 6 kali.</span>
+          </li>
+        </ul>
+
+        <div class="work-grid">
+          <figure class="work-card reveal">
+            <button class="work-media" type="button" data-lightbox="assets/img/01-membaca-data.png" data-caption="Mount Google Drive, import pandas dan numpy, lalu membaca CSV dan menampilkan df.head()." aria-label="Perbesar gambar: membaca data di Google Colab">
+              <img src="assets/img/01-membaca-data.png" alt="Tangkapan layar Colab: kode mount Google Drive, import pandas dan numpy, membaca file hotel_sumut_2020_2025.csv, lalu df.head() menampilkan lima baris pertama." width="1918" height="1077" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="work-meta">
+              <div>
+                <h3>Membaca data</h3>
+                <p>Mount Drive, impor pandas dan numpy, lalu <code>df.head()</code> untuk melihat lima baris pertama.</p>
+              </div>
+              <button class="pill-btn pill-btn--ghost pill-btn--sm" type="button" data-lightbox="assets/img/01-membaca-data.png" data-caption="Mount Google Drive, import pandas dan numpy, lalu membaca CSV dan menampilkan df.head().">Perbesar</button>
+            </figcaption>
+          </figure>
+
+          <figure class="work-card reveal">
+            <button class="work-media" type="button" data-lightbox="assets/img/02-info-tail.png" data-caption="df.info() menunjukkan 198 baris dan 8 kolom; df.tail() menampilkan baris akhir tahun 2025." aria-label="Perbesar gambar: df.info() dan df.tail()">
+              <img src="assets/img/02-info-tail.png" alt="Tangkapan layar Colab: df.info() menunjukkan RangeIndex 0 sampai 197, 8 kolom dengan nilai kosong pada kolom bintang, dan df.tail() menampilkan lima baris terakhir tahun 2025." width="1918" height="1078" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="work-meta">
+              <div>
+                <h3>Struktur dan baris akhir</h3>
+                <p><code>df.info()</code> mencatat 198 baris dan 8 kolom; <code>df.tail()</code> memperlihatkan baris tahun 2025 yang sebagian kosong.</p>
+              </div>
+              <button class="pill-btn pill-btn--ghost pill-btn--sm" type="button" data-lightbox="assets/img/02-info-tail.png" data-caption="df.info() menunjukkan 198 baris dan 8 kolom; df.tail() menampilkan baris akhir tahun 2025.">Perbesar</button>
+            </figcaption>
+          </figure>
+
+          <figure class="work-card reveal">
+            <button class="work-media" type="button" data-lightbox="assets/img/03-duplikat-kabupaten.png" data-caption="Cek duplikat: 0 baris duplikat dan 0 duplikat kabupaten + tahun. Lalu spasi nama daerah dirapikan dan frekuensinya dihitung." aria-label="Perbesar gambar: pemeriksaan duplikat dan nama kabupaten">
+              <img src="assets/img/03-duplikat-kabupaten.png" alt="Tangkapan layar Colab: hasil cek duplikat menunjukkan 0 baris duplikat dan 0 duplikat kabupaten plus tahun, lalu value_counts nama kabupaten_kota setelah strip spasi." width="1918" height="1078" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="work-meta">
+              <div>
+                <h3>Duplikat dan nama daerah</h3>
+                <p>Hasil cek duplikat 0, lalu spasi pada <code>kabupaten_kota</code> dirapikan dan setiap daerah muncul 6 kali.</p>
+              </div>
+              <button class="pill-btn pill-btn--ghost pill-btn--sm" type="button" data-lightbox="assets/img/03-duplikat-kabupaten.png" data-caption="Cek duplikat: 0 baris duplikat dan 0 duplikat kabupaten + tahun. Lalu spasi nama daerah dirapikan dan frekuensinya dihitung.">Perbesar</button>
+            </figcaption>
+          </figure>
+
+          <figure class="work-card reveal">
+            <button class="work-media" type="button" data-lightbox="assets/img/04-tahun-kosong.png" data-caption="Frekuensi tahun 2020-2025 masing-masing 33 baris, lalu daftar nilai kosong per kolom dan baris yang memuat NA." aria-label="Perbesar gambar: pemeriksaan tahun dan data kosong">
+              <img src="assets/img/04-tahun-kosong.png" alt="Tangkapan layar Colab: value_counts tahun menunjukkan 2020 sampai 2025 masing-masing 33 baris; df.isna().sum() menunjukkan 13 nilai kosong pada tiga kolom bintang dan 2 pada tiga kolom nonbintang." width="1897" height="1078" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="work-meta">
+              <div>
+                <h3>Tahun dan data kosong</h3>
+                <p>Enam tahun masing-masing 33 baris. Kolom bintang punya 13 nilai kosong, kolom nonbintang 2 nilai kosong, semuanya di tahun 2025.</p>
+              </div>
+              <button class="pill-btn pill-btn--ghost pill-btn--sm" type="button" data-lightbox="assets/img/04-tahun-kosong.png" data-caption="Frekuensi tahun 2020-2025 masing-masing 33 baris, lalu daftar nilai kosong per kolom dan baris yang memuat NA.">Perbesar</button>
+            </figcaption>
+          </figure>
+
+          <figure class="work-card reveal">
+            <button class="work-media" type="button" data-lightbox="assets/img/05-negatif-astype.png" data-caption="Cek nilai negatif (semua nol), lalu tipe data angka diubah menjadi Int64 agar nilai kosong tetap bisa disimpan." aria-label="Perbesar gambar: pemeriksaan nilai negatif dan perubahan tipe data">
+              <img src="assets/img/05-negatif-astype.png" alt="Tangkapan layar Colab: pengecekan nilai kurang dari nol menghasilkan 0 untuk semua kolom, lalu kolom angka diubah menjadi Int64 dan df.info() menampilkan tipe data baru." width="1918" height="1078" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="work-meta">
+              <div>
+                <h3>Nilai negatif dan tipe data</h3>
+                <p>Tidak ada angka di bawah nol. Kolom angka diubah ke <code>Int64</code> supaya NA tetap tersimpan sebagai bilangan bulat.</p>
+              </div>
+              <button class="pill-btn pill-btn--ghost pill-btn--sm" type="button" data-lightbox="assets/img/05-negatif-astype.png" data-caption="Cek nilai negatif (semua nol), lalu tipe data angka diubah menjadi Int64 agar nilai kosong tetap bisa disimpan.">Perbesar</button>
+            </figcaption>
+          </figure>
+
+          <figure class="work-card reveal">
+            <button class="work-media" type="button" data-lightbox="assets/img/06-kolom-baru.png" data-caption="Kolom total_akomodasi, total_kamar, dan total_tempat_tidur dibentuk dari penjumlahan bintang dan nonbintang." aria-label="Perbesar gambar: penambahan kolom total">
+              <img src="assets/img/06-kolom-baru.png" alt="Tangkapan layar Colab: perulangan membuat kolom total_akomodasi, total_kamar, dan total_tempat_tidur, lalu df.head() menampilkan tabel dengan kolom-kolom baru tersebut." width="1918" height="1078" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="work-meta">
+              <div>
+                <h3>Kolom total</h3>
+                <p>Hotel bintang dan nonbintang dijumlahkan menjadi total akomodasi, kamar, dan tempat tidur. Jika salah satu kosong, totalnya ikut kosong.</p>
+              </div>
+              <button class="pill-btn pill-btn--ghost pill-btn--sm" type="button" data-lightbox="assets/img/06-kolom-baru.png" data-caption="Kolom total_akomodasi, total_kamar, dan total_tempat_tidur dibentuk dari penjumlahan bintang dan nonbintang.">Perbesar</button>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="visualisasi" aria-labelledby="visualisasi-title">
+      <div class="container">
+        <div class="section-head section-head--left reveal">
+          <p class="eyebrow">Visualisasi data</p>
+          <h2 id="visualisasi-title"><span class="dim">Lima grafik yang menunjukkan</span><br>sebaran kamar hotel.</h2>
+          <p>Semua grafik memakai data 2024, kecuali grafik tren yang membandingkan 2020 sampai 2024. Setiap grafik disertai cara membacanya.</p>
+        </div>
+
+        <div class="diagram-info reveal">
+          <figure class="photo-card photo-card--wide">
+            <img src="assets/img/analisis-diagram.jpg" alt="Ilustrasi tiga orang sedang menganalisis kertas berisi diagram pie dan diagram batang berwarna biru di atas meja." width="729" height="416" loading="lazy" decoding="async">
+            <figcaption>
+              <strong>Ilustrasi pembacaan diagram</strong>
+              <span>Gambar ini ilustrasi diskusi pie chart dan bar chart, bukan data riil. Angka sebenarnya ada pada lima grafik di bawah.</span>
+            </figcaption>
+          </figure>
+
+          <div class="diagram-copy">
+            <p class="eyebrow">Panduan membaca diagram</p>
+            <h3>Dari lima grafik, tiga pertanyaan utama terjawab</h3>
+            <p>Setiap diagram di bawah menjawab pertanyaan berbeda: berapa banyak kamar, di mana sebarannya, dan bagaimana hubungan antarvariabel.</p>
+            <dl class="diagram-list">
+              <div>
+                <dt>Line chart tren 2020-2024</dt>
+                <dd>Kamar nonbintang turun ke 21.724 pada 2022 lalu naik ke 25.862 pada 2024; kamar bintang stabil 11,8-13,4 ribu.</dd>
+              </div>
+              <div>
+                <dt>Bar chart peringkat daerah</dt>
+                <dd>Medan tertinggi dengan 11.940 kamar, disusul Deli Serdang 4.480 dan Karo 3.406.</dd>
+              </div>
+              <div>
+                <dt>Pie chart proporsi kamar</dt>
+                <dd>Kamar nonbintang 65,8% (25.862), kamar bintang 34,2% (13.431).</dd>
+              </div>
+              <div>
+                <dt>Histogram dan boxplot</dt>
+                <dd>Sebaran miring ke kanan: median 561 kamar, rata-rata 1.191, dengan beberapa outlier di atas 2.000.</dd>
+              </div>
+              <div>
+                <dt>Heatmap korelasi</dt>
+                <dd>Korelasi sangat kuat dalam satu kelompok (0,94-0,99); <code>total_kamar</code> vs <code>total_tempat_tidur</code> 1,00.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <figure class="chart-card reveal">
+            <button class="chart-media" type="button" data-lightbox="assets/img/07-tren-kamar.png" data-caption="Grafik garis jumlah kamar bintang dan nonbintang per tahun 2020-2024." aria-label="Perbesar grafik tren jumlah kamar per tahun">
+              <img src="assets/img/07-tren-kamar.png" alt="Grafik garis tren jumlah kamar per tahun 2020 sampai 2024. Kamar nonbintang bergerak di atas kamar bintang: turun dari 2020 ke 2022 lalu naik tajam pada 2024." width="1918" height="1078" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="chart-body">
+              <p class="eyebrow">Tren tahunan</p>
+              <h3>Kamar nonbintang pulih dan melonjak pada 2024</h3>
+              <p>Kamar bintang relatif stabil di kisaran 11,8 sampai 13,4 ribu sepanjang 2020-2024. Kamar nonbintang turun dari 24.584 kamar pada 2020 ke 21.724 pada 2022, lalu naik ke 25.862 pada 2024.</p>
+              <ul class="ticks">
+                <li>Kamar bintang 2024: 13.431, naik dari 12.006 pada 2020.</li>
+                <li>Kamar nonbintang 2024: 25.862, tertinggi dalam lima tahun.</li>
+                <li>Data 2025 tidak dipakai untuk tren karena 13 daerah belum punya angka bintang.</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <figure class="chart-card reveal">
+            <button class="chart-media" type="button" data-lightbox="assets/img/08-top10-kamar.png" data-caption="Bar chart horizontal sepuluh kabupaten/kota dengan total kamar terbanyak tahun 2024." aria-label="Perbesar grafik sepuluh daerah dengan kamar terbanyak">
+              <img src="assets/img/08-top10-kamar.png" alt="Bar chart horizontal sepuluh daerah dengan kamar terbanyak 2024: Medan paling panjang mendekati 12.000, diikuti Deli Serdang, Karo, Samosir, Simalungun, Pematangsiantar, Langkat, Toba, Asahan, dan Labuhanbatu." width="1917" height="1077" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="chart-body">
+              <p class="eyebrow">Peringkat daerah</p>
+              <h3>Medan jauh di atas daerah lain</h3>
+              <p>Medan mencatat 11.940 kamar, lebih dari dua kali Deli Serdang (4.480) dan Karo (3.406). Sepuluh daerah teratas bersama-sama menyumbang 30.583 dari 39.293 kamar, atau 77,8% total provinsi.</p>
+              <ul class="ticks">
+                <li>Urutan lima besar: Medan, Deli Serdang, Karo, Samosir, Simalungun.</li>
+                <li>Pematangsiantar dan Langkat menyusul di posisi keenam dan ketujuh.</li>
+                <li>Toba, Asahan, dan Labuhanbatu menutup sepuluh besar.</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <figure class="chart-card reveal">
+            <button class="chart-media" type="button" data-lightbox="assets/img/09-proporsi-kamar.png" data-caption="Pie chart proporsi kamar hotel bintang 34,2% dan nonbintang 65,8% pada 2024." aria-label="Perbesar pie chart proporsi kamar hotel">
+              <img src="assets/img/09-proporsi-kamar.png" alt="Pie chart proporsi kamar hotel 2024: kamar bintang 34,2 persen berwarna biru dan kamar nonbintang 65,8 persen berwarna oranye." width="1918" height="1078" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="chart-body">
+              <p class="eyebrow">Komposisi kamar</p>
+              <h3>Hampir dua pertiga kamar ada di hotel nonbintang</h3>
+              <p>Dari 39.293 kamar, sebanyak 25.862 kamar (65,8%) berada di akomodasi nonbintang. Hotel bintang menyumbang 13.431 kamar (34,2%).</p>
+              <ul class="ticks">
+                <li>Selisihnya 12.431 kamar, atau sekitar 1,9 kali kamar bintang.</li>
+                <li>Rata-rata kamar nonbintang per daerah 783,7; kamar bintang 407,0.</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <figure class="chart-card reveal">
+            <button class="chart-media" type="button" data-lightbox="assets/img/10-distribusi-outlier.png" data-caption="Histogram dan boxplot total kamar 2024 untuk melihat sebaran dan outlier." aria-label="Perbesar histogram dan boxplot total kamar">
+              <img src="assets/img/10-distribusi-outlier.png" alt="Histogram total kamar 2024 dengan sebagian besar daerah di bawah 2.000 kamar dan ekor panjang ke kanan, disandingkan dengan boxplot yang menunjukkan beberapa outlier di atas 2.000 kamar." width="1918" height="1078" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="chart-body">
+              <p class="eyebrow">Sebaran dan outlier</p>
+              <h3>Sebaran timpang, rata-rata tertarik daerah besar</h3>
+              <p>Histogram menumpuk di dekat nol dan memanjang ke kanan. Median hanya 561 kamar, sementara rata-rata 1.191. Boxplot menandai beberapa daerah di atas 2.000 kamar sebagai outlier.</p>
+              <ul class="ticks">
+                <li>Median 561 jauh di bawah rata-rata 1.191, tanda sebaran miring kanan.</li>
+                <li>Enam daerah memiliki lebih dari 2.000 kamar pada 2024.</li>
+                <li>Nilai terbesar tetap Medan dengan 11.940 kamar.</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <figure class="chart-card chart-card--wide reveal">
+            <button class="chart-media" type="button" data-lightbox="assets/img/11-heatmap-korelasi.png" data-caption="Heatmap korelasi antarvariabel numerik tahun 2024." aria-label="Perbesar heatmap korelasi antarvariabel">
+              <img src="assets/img/11-heatmap-korelasi.png" alt="Heatmap korelasi variabel numerik 2024. Korelasi dalam kelompok bintang dan nonbintang sangat tinggi, antara 0,94 sampai 0,99; total_kamar berkorelasi 0,96 dengan total_akomodasi dan 1,00 dengan total_tempat_tidur." width="1918" height="1077" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="chart-body">
+              <p class="eyebrow">Hubungan antarvariabel</p>
+              <h3>Jumlah akomodasi, kamar, dan tempat tidur bergerak bersama</h3>
+              <p>Variabel dalam satu kelompok saling berkorelasi sangat kuat. Di kelompok bintang, akomodasi, kamar, dan tempat tidur punya korelasi 0,99. Di kelompok nonbintang, korelasinya 0,94 sampai 0,99.</p>
+              <ul class="ticks">
+                <li><code>total_kamar</code> dan <code>total_tempat_tidur</code> berkorelasi 1,00.</li>
+                <li><code>total_kamar</code> dan <code>total_akomodasi</code> berkorelasi 0,96.</li>
+                <li>Korelasi antar kelompok lebih rendah: kamar bintang dengan kamar nonbintang 0,85.</li>
+              </ul>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="statistik" aria-labelledby="statistik-title">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow">Statistik deskriptif</p>
+          <h2 id="statistik-title"><span class="dim">Angka utama</span><br>tahun 2024.</h2>
+          <p>Ringkasan dari 33 kabupaten/kota. Total kamar 39.293, dengan rata-rata 1.191 kamar per daerah, tetapi mediannya hanya 561.</p>
+        </div>
+
+        <div class="dark-panel reveal">
+          <p class="eyebrow eyebrow--light">Descriptive analytics</p>
+          <h3><span class="dim-light">Sebaran kamar</span><br>tahun 2024.</h3>
+          <p class="dark-lead">Angka utama dari 33 kabupaten/kota di Sumatera Utara. Median jauh di bawah rata-rata menandakan sebaran miring ke kanan.</p>
+
+          <dl class="dark-stats">
+            <div>
+              <dt>Kabupaten/kota</dt>
+              <dd>33</dd>
+            </div>
+            <div>
+              <dt>Total akomodasi</dt>
+              <dd>1.435</dd>
+            </div>
+            <div>
+              <dt>Total kamar</dt>
+              <dd>39.293</dd>
+            </div>
+            <div>
+              <dt>Rata-rata kamar</dt>
+              <dd>1.191</dd>
+            </div>
+            <div>
+              <dt>Median kamar</dt>
+              <dd>561</dd>
+            </div>
+            <div>
+              <dt>Kamar terbanyak</dt>
+              <dd>11.940 <small>Medan</small></dd>
+            </div>
+          </dl>
+
+          <button class="pill-btn pill-btn--white" type="button" data-lightbox="assets/img/12-describe-ringkasan.png" data-caption="Output describe() untuk 33 daerah 2024 dan ringkasan angka utama dari notebook.">Lihat output describe() <span aria-hidden="true">→</span></button>
+        </div>
+
+        <div class="table-card reveal">
+          <div class="table-head">
+            <h3>Statistik deskriptif lengkap, 2024</h3>
+            <p>B = bintang, NB = nonbintang. Angka mengikuti output <code>describe().round(2)</code> pada notebook.</p>
+          </div>
+          <div class="table-wrap" role="region" aria-label="Tabel statistik deskriptif sembilan variabel, dapat digeser ke samping" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Statistik</th>
+                  <th scope="col">Akomodasi (B)</th>
+                  <th scope="col">Kamar (B)</th>
+                  <th scope="col">Tempat tidur (B)</th>
+                  <th scope="col">Akomodasi (NB)</th>
+                  <th scope="col">Kamar (NB)</th>
+                  <th scope="col">Tempat tidur (NB)</th>
+                  <th scope="col">Total akomodasi</th>
+                  <th scope="col">Total kamar</th>
+                  <th scope="col">Total tempat tidur</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">count</th>
+                  <td>33</td><td>33</td><td>33</td><td>33</td><td>33</td><td>33</td><td>33</td><td>33</td><td>33</td>
+                </tr>
+                <tr>
+                  <th scope="row">mean</th>
+                  <td>4,76</td><td>407,00</td><td>589,73</td><td>38,73</td><td>783,70</td><td>1.076,36</td><td>43,48</td><td>1.190,70</td><td>1.666,09</td>
+                </tr>
+                <tr>
+                  <th scope="row">std</th>
+                  <td>10,53</td><td>1.177,81</td><td>1.643,85</td><td>48,02</td><td>1.084,68</td><td>1.319,66</td><td>56,21</td><td>2.177,03</td><td>2.818,04</td>
+                </tr>
+                <tr>
+                  <th scope="row">min</th>
+                  <td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td>
+                </tr>
+                <tr>
+                  <th scope="row">25%</th>
+                  <td>1,00</td><td>45,00</td><td>56,00</td><td>9,00</td><td>185,00</td><td>254,00</td><td>9,00</td><td>252,00</td><td>361,00</td>
+                </tr>
+                <tr>
+                  <th scope="row">50%</th>
+                  <td>2,00</td><td>130,00</td><td>156,00</td><td>22,00</td><td>459,00</td><td>689,00</td><td>25,00</td><td>561,00</td><td>750,00</td>
+                </tr>
+                <tr>
+                  <th scope="row">75%</th>
+                  <td>5,00</td><td>205,00</td><td>372,00</td><td>46,00</td><td>830,00</td><td>1.224,00</td><td>47,00</td><td>978,00</td><td>1.485,00</td>
+                </tr>
+                <tr>
+                  <th scope="row">max</th>
+                  <td>60,00</td><td>6.738,00</td><td>9.307,00</td><td>204,00</td><td>5.202,00</td><td>5.820,00</td><td>264,00</td><td>11.940,00</td><td>15.127,00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="clustering" aria-labelledby="clustering-title">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow">Clustering K-Means</p>
+          <h2 id="clustering-title"><span class="dim">Tiga kelompok daerah</span><br>berdasarkan fasilitas hotel.</h2>
+          <p>K-Means dipakai untuk mengelompokkan daerah yang profil fasilitasnya mirip. Empat fitur yang dipakai: akomodasi bintang, kamar bintang, akomodasi nonbintang, dan kamar nonbintang. Nilai diubah dengan <code>log1p</code> agar daerah berangka sangat besar tidak mendominasi, lalu skalanya disamakan dengan <code>StandardScaler</code>.</p>
+          <p>Jumlah cluster diuji dari 2 sampai 6 memakai silhouette score. Laporan ini memakai tiga cluster supaya hasilnya bisa dibaca sebagai Rendah, Sedang, dan Tinggi.</p>
+        </div>
+
+        <div class="eval-card reveal">
+          <div class="eval-copy">
+            <h3>Perbandingan jumlah cluster</h3>
+            <p>Skor tertinggi ada di k=2 (0,518). k=3 dipilih karena tiga kategori lebih mudah ditafsirkan; k=4 hanya sedikit lebih tinggi (0,476).</p>
+          </div>
+          <table class="eval-table">
+            <thead>
+              <tr>
+                <th scope="col">Jumlah cluster</th>
+                <th scope="col">Silhouette score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2</td>
+                <td>0,518</td>
+              </tr>
+              <tr class="is-chosen">
+                <td>3 <span>dipakai</span></td>
+                <td>0,466</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>0,476</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>0,398</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>0,399</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cluster-grid">
+          <article class="cluster-card reveal">
+            <span class="dot-box" aria-hidden="true"><i class="dot dot--green"></i></span>
+            <div class="cluster-head">
+              <h3>Rendah</h3>
+              <p>7 daerah</p>
+            </div>
+            <dl class="means">
+              <div><dt>Akomodasi bintang</dt><dd>0,0</dd></div>
+              <div><dt>Kamar bintang</dt><dd>0,0</dd></div>
+              <div><dt>Akomodasi nonbintang</dt><dd>6,9</dd></div>
+              <div><dt>Kamar nonbintang</dt><dd>122,0</dd></div>
+              <div><dt>Total kamar</dt><dd>122,0</dd></div>
+            </dl>
+            <h4>Anggota</h4>
+            <p class="members">Nias, Tapanuli Selatan, Pakpak Bharat, Padang Lawas, Nias Utara, Nias Barat, Gunungsitoli.</p>
+          </article>
+
+          <article class="cluster-card reveal">
+            <span class="dot-box" aria-hidden="true"><i class="dot dot--orange"></i></span>
+            <div class="cluster-head">
+              <h3>Sedang</h3>
+              <p>19 daerah</p>
+            </div>
+            <dl class="means">
+              <div><dt>Akomodasi bintang</dt><dd>2,4</dd></div>
+              <div><dt>Kamar bintang</dt><dd>138,5</dd></div>
+              <div><dt>Akomodasi nonbintang</dt><dd>22,3</dd></div>
+              <div><dt>Kamar nonbintang</dt><dd>426,3</dd></div>
+              <div><dt>Total kamar</dt><dd>564,7</dd></div>
+            </dl>
+            <h4>Anggota</h4>
+            <p class="members">Mandailing Natal, Tapanuli Tengah, Tapanuli Utara, Toba, Labuhanbatu, Asahan, Dairi, Nias Selatan, Humbang Hasundutan, Serdang Bedagai, Batu Bara, Padang Lawas Utara, Labuhanbatu Selatan, Labuhanbatu Utara, Sibolga, Tanjungbalai, Tebing Tinggi, Binjai, Padangsidimpuan.</p>
+          </article>
+
+          <article class="cluster-card reveal">
+            <span class="dot-box" aria-hidden="true"><i class="dot dot--blue"></i></span>
+            <div class="cluster-head">
+              <h3>Tinggi</h3>
+              <p>7 daerah</p>
+            </div>
+            <dl class="means">
+              <div><dt>Akomodasi bintang</dt><dd>16,0</dd></div>
+              <div><dt>Kamar bintang</dt><dd>1.542,9</dd></div>
+              <div><dt>Akomodasi nonbintang</dt><dd>115,1</dd></div>
+              <div><dt>Kamar nonbintang</dt><dd>2.415,6</dd></div>
+              <div><dt>Total kamar</dt><dd>3.958,4</dd></div>
+            </dl>
+            <h4>Anggota</h4>
+            <p class="members">Simalungun, Karo, Deli Serdang, Langkat, Samosir, Pematangsiantar, Medan.</p>
+          </article>
+        </div>
+
+        <p class="panels-note reveal">Angka pada tiap kartu adalah rata-rata fitur per kategori dari notebook. Kategori diurutkan dari rata-rata total kamar terendah ke tertinggi.</p>
+
+        <div class="work-grid work-grid--three">
+          <figure class="work-card reveal">
+            <button class="work-media" type="button" data-lightbox="assets/img/14-hasil-cluster.png" data-caption="Rata-rata fitur per kategori dan daftar anggota Rendah, Sedang, Tinggi." aria-label="Perbesar gambar: tabel rata-rata fitur dan daftar daerah per kategori">
+              <img src="assets/img/14-hasil-cluster.png" alt="Tangkapan layar Colab: tabel rata-rata akomodasi bintang, kamar bintang, akomodasi nonbintang, kamar nonbintang, dan total kamar untuk kategori Rendah, Sedang, Tinggi, diikuti daftar daerah anggota masing-masing kategori." width="1852" height="497" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="work-meta">
+              <div>
+                <h3>Rata-rata fitur dan anggota cluster</h3>
+                <p>Kategori Rendah 7 daerah, Sedang 19 daerah, Tinggi 7 daerah.</p>
+              </div>
+              <button class="pill-btn pill-btn--ghost pill-btn--sm" type="button" data-lightbox="assets/img/14-hasil-cluster.png" data-caption="Rata-rata fitur per kategori dan daftar anggota Rendah, Sedang, Tinggi.">Perbesar</button>
+            </figcaption>
+          </figure>
+
+          <figure class="work-card reveal">
+            <button class="work-media" type="button" data-lightbox="assets/img/13-silhouette.png" data-caption="Perbandingan silhouette score untuk k=2 sampai k=6 dan kode pemilihan k=3." aria-label="Perbesar gambar: silhouette score dan pemilihan tiga cluster">
+              <img src="assets/img/13-silhouette.png" alt="Tangkapan layar Colab: perulangan k=2 sampai k=6 menampilkan silhouette score 0,518; 0,466; 0,476; 0,398; 0,399, lalu kode KMeans dengan n_clusters=3 dan pemetaan kategori Rendah, Sedang, Tinggi." width="1918" height="1078" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="work-meta">
+              <div>
+                <h3>Evaluasi jumlah cluster</h3>
+                <p>Silhouette score k=2 sampai k=6 dan kode pemilihan k=3 dengan pemetaan kategori.</p>
+              </div>
+              <button class="pill-btn pill-btn--ghost pill-btn--sm" type="button" data-lightbox="assets/img/13-silhouette.png" data-caption="Perbandingan silhouette score untuk k=2 sampai k=6 dan kode pemilihan k=3.">Perbesar</button>
+            </figcaption>
+          </figure>
+
+          <figure class="work-card reveal">
+            <button class="work-media" type="button" data-lightbox="assets/img/15-scatter-cluster.png" data-caption="Scatter plot kamar_nonbintang vs kamar_bintang berskala symlog, diwarnai menurut kategori cluster, lalu hasil disimpan ke CSV." aria-label="Perbesar gambar: scatter plot hasil clustering">
+              <img src="assets/img/15-scatter-cluster.png" alt="Tangkapan layar Colab: scatter plot kamar nonbintang di sumbu x dan kamar bintang di sumbu y dengan skala symlog, titik biru Rendah, oranye Sedang, hijau Tinggi, lalu kode penyimpanan hasil_cluster_hotel_2024.csv." width="1918" height="1078" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="work-meta">
+              <div>
+                <h3>Sebaran cluster</h3>
+                <p>Kamar nonbintang (sumbu x) lawan kamar bintang (sumbu y) dalam skala symlog, diwarnai menurut kategori.</p>
+              </div>
+              <button class="pill-btn pill-btn--ghost pill-btn--sm" type="button" data-lightbox="assets/img/15-scatter-cluster.png" data-caption="Scatter plot kamar_nonbintang vs kamar_bintang berskala symlog, diwarnai menurut kategori cluster, lalu hasil disimpan ke CSV.">Perbesar</button>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="kesimpulan" aria-labelledby="kesimpulan-title">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow">Kesimpulan</p>
+          <h2 id="kesimpulan-title"><span class="dim">Fasilitas hotel terkonsentrasi</span><br>di daerah perkotaan dan wisata.</h2>
+          <p>Temuan utama dari data 2024 dan pengelompokan K-Means, beserta catatan keterbatasan data 2025.</p>
+        </div>
+
+        <ol class="conclusion-grid">
+          <li class="conclusion-card reveal">
+            <span class="step-num">01</span>
+            <h3>Kamar terkonsentrasi di sedikit daerah</h3>
+            <p>Sepuluh daerah teratas menampung 30.583 dari 39.293 kamar (77,8%). Medan saja menyumbang 11.940 kamar, sekitar 30,4% total provinsi.</p>
+          </li>
+          <li class="conclusion-card reveal">
+            <span class="step-num">02</span>
+            <h3>Hotel nonbintang mendominasi</h3>
+            <p>Kamar nonbintang 25.862 (65,8%), kamar bintang 13.431 (34,2%). Rata-rata kamar nonbintang per daerah 783,7 dibanding 407,0 untuk kamar bintang.</p>
+          </li>
+          <li class="conclusion-card reveal">
+            <span class="step-num">03</span>
+            <h3>Sebaran miring ke kanan</h3>
+            <p>Median kamar per daerah 561, jauh di bawah rata-rata 1.191. Sebagian besar daerah berada di bawah 1.000 kamar, sementara enam daerah di atas 2.000 kamar.</p>
+          </li>
+          <li class="conclusion-card reveal">
+            <span class="step-num">04</span>
+            <h3>Tiga kelompok daerah</h3>
+            <p>K-Means membagi 33 daerah menjadi 7 Rendah, 19 Sedang, dan 7 Tinggi. Kategori Tinggi berisi Medan, Deli Serdang, Karo, Samosir, Simalungun, Pematangsiantar, dan Langkat.</p>
+          </li>
+          <li class="conclusion-card reveal">
+            <span class="step-num">05</span>
+            <h3>Tren 2020-2024</h3>
+            <p>Kamar bintang bergerak stabil di kisaran 11,8 sampai 13,4 ribu. Kamar nonbintang sempat turun ke 21.724 pada 2022, lalu naik ke 25.862 pada 2024.</p>
+          </li>
+        </ol>
+
+        <div class="note-card reveal">
+          <h3>Catatan keterbatasan data</h3>
+          <p>Data 2025 belum lengkap: 13 daerah tidak memiliki angka kolom bintang dan 2 daerah tidak memiliki angka kolom nonbintang. Karena itu tren tahunan dibatasi sampai 2024 dan perbandingan rinci 2025 tidak dilakukan. Nilai kosong dibiarkan NA, tidak diisi nol.</p>
+        </div>
+
+        <div class="dark-panel dark-panel--cta reveal">
+          <p class="eyebrow eyebrow--light">Laporan Data Mining · 2024</p>
+          <h3>Analisis Fasilitas Hotel<br><span class="dim-light">Kabupaten/Kota di Sumatera Utara.</span></h3>
+          <p class="dark-lead">Disusun oleh Davien. Sumber data: BPS, <em>Provinsi Sumatera Utara Dalam Angka 2026</em>, Tabel 8.1 dan 8.2.</p>
+          <div class="cta-actions">
+            <a class="pill-btn pill-btn--white" href="#top">Kembali ke atas <span aria-hidden="true">↑</span></a>
+            <a class="pill-btn pill-btn--dark-outline" href="Davien_DataMining_Hotel_Sumut.ipynb" target="_blank" rel="noopener">Buka Notebook <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Kembali ke awal laporan">
+          <img class="brand-logo" src="assets/img/logo-toba.jpg" alt="" width="36" height="36">
+          <span class="brand-text">Hotel Sumut</span>
+        </a>
+        <p>Analisis fasilitas perhotelan 33 kabupaten/kota di Sumatera Utara, dari data BPS 2020 sampai 2025.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="#ringkasan">Ringkasan</a></li>
+          <li><a href="#sumber">Sumber Data</a></li>
+          <li><a href="#metodologi">Metodologi</a></li>
+          <li><a href="#kualitas">Kualitas</a></li>
+          <li><a href="#visualisasi">Visualisasi</a></li>
+          <li><a href="#clustering">Clustering</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Berkas</h4>
+        <ul>
+          <li><a href="Davien_DataMining_Hotel_Sumut.ipynb" target="_blank" rel="noopener">Notebook Colab</a></li>
+          <li><a href="hotel_sumut_2020_2025.csv" target="_blank" rel="noopener">Data mentah CSV</a></li>
+          <li><a href="hasil_cluster_hotel_2024.csv" target="_blank" rel="noopener">Hasil cluster CSV</a></li>
+          <li><a href="BPS1200-provinsi_sumatera_utara_dalam_angka_2026.pdf" target="_blank" rel="noopener">PDF BPS 2026</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Sumber</h4>
+        <ul>
+          <li>BPS Sumatera Utara</li>
+          <li>Provinsi Sumatera Utara Dalam Angka 2026</li>
+          <li>Tabel 8.1 dan 8.2</li>
+          <li>Laporan Data Mining · 2024</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>Davien · Laporan Data Mining</p>
+      <p>© 2026 BPS Sumatera Utara</p>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" alt="">
+      <div class="lightbox-bar">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+        <button type="button" class="pill-btn pill-btn--white pill-btn--sm" id="lightbox-close">Tutup</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="assets/script.js" defer></script>
+</body>
+</html>
